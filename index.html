@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Actividad de Clase</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      width: 400px;
+      padding: 24px;
+    }
+    .icon {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: #6366f1;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #1f2937;
+    }
+    label {
+      font-weight: 600;
+      margin: 12px 0 6px;
+      display: block;
+      color: #374151;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      transition: border 0.2s;
+    }
+    input:focus, textarea:focus {
+      border: 1px solid #6366f1;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    }
+    .final {
+      display: none;
+      text-align: center;
+    }
+    .count {
+      font-size: 40px;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #dc2626;
+    }
+    .educativo {
+      background: #fef3c7;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="formCard">
+    <div class="icon">📘</div>
+    <h1>Actividad de Clase</h1>
+
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" type="text" placeholder="Escribe tu nombre completo">
+
+    <label for="grupo">Grupo de clase</label>
+    <input id="grupo" type="text" placeholder="Ej: 3°A, Grupo B">
+
+    <label for="objetivo">¿Qué pretendes aprender?</label>
+    <textarea id="objetivo" rows="3" placeholder="Describe tus objetivos de aprendizaje..."></textarea>
+
+    <button id="submitBtn">Enviar</button>
+  </div>
+
+  <div class="card final" id="finalCard">
+    <h1>⚠️ ¡Atención!</h1>
+    <p>Parece que tus datos serán hackeados en...</p>
+    <div class="count" id="count">5</div>
+
+    <div style="display:none" id="educativoMsg" class="educativo">
+      <h2>🎭 Tranquilo, es solo una simulación</h2>
+      <p>Nadie robó tus datos. Esto fue un ejemplo de <strong>ingeniería social</strong>.</p>
+      <ul>
+        <li>Desconfía de mensajes que generan miedo o urgencia.</li>
+        <li>No compartas contraseñas ni datos personales en formularios sospechosos.</li>
+        <li>Verifica la fuente antes de hacer clic en un enlace.</li>
+      </ul>
+      <button onclick="location.reload()">Volver a empezar</button>
+    </div>
+  </div>
+
+  <!-- Generador de sonido (beep) -->
+  <script>
+    function beep() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = ctx.createOscillator();
+      const gain = ctx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(800, ctx.currentTime); // tono agudo
+      oscillator.connect(gain);
+      gain.connect(ctx.destination);
+      oscillator.start();
+      oscillator.stop(ctx.currentTime + 0.2);
+    }
+
+    const submitBtn = document.getElementById('submitBtn');
+    const formCard = document.getElementById('formCard');
+    const finalCard = document.getElementById('finalCard');
+    const countEl = document.getElementById('count');
+    const educativoMsg = document.getElementById('educativoMsg');
+
+    submitBtn.addEventListener('click', () => {
+      formCard.style.display = 'none';
+      finalCard.style.display = 'block';
+      let count = 5;
+      countEl.textContent = count;
+      beep(); // primer beep
+      const interval = setInterval(() => {
+        count--;
+        countEl.textContent = count;
+        beep(); // beep en cada número
+        if (count <= 0) {
+          clearInterval(interval);
+          countEl.style.display = 'none';
+          educativoMsg.style.display = 'block';
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
